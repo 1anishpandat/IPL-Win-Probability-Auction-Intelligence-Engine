@@ -142,7 +142,11 @@ def show():
             theta=categories + [categories[0]],
             name=team,
             fill="toself",
-            fillcolor=TEAM_COLORS.get(team, "#f97316") + "33",
+            fillcolor="rgba({},{},{},0.2)".format(
+    int(TEAM_COLORS.get(team, "#f97316")[1:3], 16),
+    int(TEAM_COLORS.get(team, "#f97316")[3:5], 16),
+    int(TEAM_COLORS.get(team, "#f97316")[5:7], 16)
+),
             line=dict(color=TEAM_COLORS.get(team, "#f97316"), width=2),
             hovertemplate="<b>%{theta}</b>: %{r:.2f}<extra></extra>"
         ))
